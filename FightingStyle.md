@@ -41,7 +41,7 @@
 
 | Property | Description |
 |----------|-------------|
-| Attack Chains | Defines chains of attacks using tags from `AttacsTypes`. Animations will follow the sequence of tags instead of default attacks. |
+| Attack Chains | Defines chains of attacks using tags from `AttacksTypes`. Animations will follow the sequence of tags instead of default attacks. |
 | QuickKeysMap | Maps input actions to quick pattern keys for dynamic binding. |
 | QuickPressPattrenAttacks | Defines quick press patterns that must be completed as a whole (e.g., punch, punch, kick). Overrides the current attack if sequence is correct. |
 
