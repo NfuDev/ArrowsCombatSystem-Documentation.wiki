@@ -77,7 +77,7 @@
 
 | Property | Description |
 |----------|-------------|
-| ModifierAction | Optional input to trigger execution. |
+| ModifierAction | input action to trigger execution. |
 | ExecutionMontage | Montage played for this execution attack. |
 | ExecutionTag | Tag used to define the reaction for this execution. |
 | bRotateTargetToFaceForExecution | Whether the target rotates to face the attacker during execution. |
