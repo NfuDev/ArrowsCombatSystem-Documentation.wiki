@@ -29,6 +29,6 @@
 - [Fighting Style](FightingStyle)
 - [Anim Notifies](Notifies)
 
-##Copyright Arrows Interactive Systems, nightfall16@2025. All Rights Reserved.
+Copyright Arrows Interactive Systems, nightfall16@2025. All Rights Reserved.
 ---
 <img width="527" height="258" alt="image" src="https://github.com/user-attachments/assets/fdee4493-22e3-4686-889d-7238e5655422" />
