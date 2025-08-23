@@ -1,240 +1,93 @@
 # FightingStyle Wiki
 
-This page documents all properties of the `UFightingStyle` asset, including nested structs, with explanations suitable for users working in the editor.
+This page documents all properties of the `FightingStyle` asset, including nested structs, with explanations suitable for users working in the editor.
 
 ---
 
 ## Preview
 
-<details>
-<summary>PreviewMesh</summary>
-
-- Skeletal mesh used to preview this fighting style in the editor.  
-- Only relevant for visualization purposes.
-
-</details>
+| Property | Description |
+|----------|-------------|
+| PreviewMesh | Skeletal mesh used to preview this fighting style in the editor. Only relevant for visualization purposes. |
 
 ---
 
 ## Attacks
 
-<details>
-<summary>AttacsTypes</summary>
+| Property | Description |
+|----------|-------------|
+| AttacsTypes | Defines the different types of attacks (e.g., punches, kicks). AttackTag is used for chaining attacks, not reactions. |
 
-Defines the different types of attacks (e.g., punches, kicks).  
-AttackTag is used for chaining attacks, not reactions.
+### AttackType Members
 
-### FAttackType Members
+| Property | Description |
+|----------|-------------|
+| AttackInput | Input action that triggers this attack type. |
+| AttackTag | Unique tag used to identify this attack type for chaining attacks. |
+| AttacksList | List of animation montages associated with this attack type. |
 
-<details>
-<summary>AttackInput</summary>
+| Property | Description |
+|----------|-------------|
+| ModifiedAttacks | Keys that, when pressed, change attacks (e.g., pressing up arrow changes punches to high kicks). |
 
-- Input action that triggers this attack type.
+### AttackModifire Members
 
-</details>
+| Property | Description |
+|----------|-------------|
+| ModifierAction | Input action that activates this modifier. |
+| ModifierAttackListsWrapper | List of modifier definitions applied per attack type. |
 
-<details>
-<summary>AttackTag</summary>
+#### ModifierAttackListsWrapper Members
 
-- Unique tag used to identify this attack type for chaining attacks.
+| Property | Description |
+|----------|-------------|
+| AttackTag | Attack type tag this modifier applies to. |
+| AttacksList | Animation montages applied when this modifier is active. |
 
-</details>
-
-<details>
-<summary>AttacksList</summary>
-
-- List of animation montages associated with this attack type.
-
-</details>
-
-</details>
-
-<details>
-<summary>ModifiedAttacks</summary>
-
-Keys that, when pressed, change attacks (e.g., pressing up arrow changes punches to high kicks).
-
-### FAttackModifire Members
-
-<details>
-<summary>ModifierAction</summary>
-
-- Input action that activates this modifier.
-
-</details>
-
-<details>
-<summary>ModifierAttackListsWrapper</summary>
-
-- List of modifier definitions applied per attack type.
-
-#### FModifierAttackListsWrapper Members
-
-<details>
-<summary>AttackTag</summary>
-
-- Attack type tag this modifier applies to.
-
-</details>
-
-<details>
-<summary>AttacksList</summary>
-
-- Animation montages applied when this modifier is active.
-
-</details>
-
-</details>
-</details>
-
-<details>
-<summary>Attack Chains</summary>
-
-**DisplayName:** Attack Chains  
-
-Defines chains of attacks using tags from `AttacsTypes`.  
-Animations will follow the sequence of tags instead of default attacks.
-
-</details>
-
-<details>
-<summary>QuickKeysMap</summary>
-
-- Maps input actions to quick pattern keys for dynamic binding.
-
-</details>
-
-<details>
-<summary>QuickPressPattrenAttacks</summary>
-
-- Defines quick press patterns that must be completed as a whole (e.g., punch, punch, kick).  
-- If sequence is performed correctly within the dead zone timing, it overrides the current attack with the defined montage.
-
-</details>
-
-</details>
+| Property | Description |
+|----------|-------------|
+| Attack Chains | Defines chains of attacks using tags from `AttacsTypes`. Animations will follow the sequence of tags instead of default attacks. |
+| QuickKeysMap | Maps input actions to quick pattern keys for dynamic binding. |
+| QuickPressPattrenAttacks | Defines quick press patterns that must be completed as a whole (e.g., punch, punch, kick). Overrides the current attack if sequence is correct. |
 
 ---
 
 ## Hit Reactions
 
-<details>
-<summary>HitReactionType</summary>
+| Property | Description |
+|----------|-------------|
+| HitReactionType | Determines how hit reactions are selected: TagBased uses animation tags; Hybrid uses attack angle with four directions. |
+| HitReactions | Used when HitReactionType = TagBased. Maps each attack ID from DamagePeriod notify to a specific hit reaction montage. |
+| HybridHitReactions | Used when HitReactionType = Hybrid. Maps each attack ID to a HybridReaction struct, accounting for attack angle. |
 
-Determines how hit reactions are selected:
+### HybridReaction Members
 
-- **TagBased:** Reaction is determined by animation tag. Rotate-to-face-attacker only works with this type.  
-- **Hybrid:** Reaction is angle-based, with four directions per attack tag.
-
-</details>
-
-<details>
-<summary>HitReactions</summary>
-
-Used when **HitReactionType = TagBased**.  
-Maps each attack ID from `DamagePeriod` notify to a specific hit reaction montage.  
-Allows different characters to react differently to the same attack.
-
-</details>
-
-<details>
-<summary>HybridHitReactions</summary>
-
-Used when **HitReactionType = Hybrid**.  
-Maps each attack ID to a `FHybridReaction` struct, accounting for attack angle.
-
-### FHybridReaction Members
-
-<details>
-<summary>HybridReaction</summary>
-
-- Maps attack direction (Forward, Right, Backward, Left) to the montage that should be played.
-
-</details>
-
-<details>
-<summary>ContainsReactionForDirection(Direction)</summary>
-
-- Checks if a reaction exists for the given direction.
-
-</details>
-
-<details>
-<summary>GetReactionForDirection(Direction)</summary>
-
-- Returns the montage for the given attack direction.
-
-</details>
-
-</details>
+| Property | Description |
+|----------|-------------|
+| HybridReaction | Maps attack direction (Forward, Right, Backward, Left) to the montage that should be played. |
+| ContainsReactionForDirection(Direction) | Checks if a reaction exists for the given direction. |
+| GetReactionForDirection(Direction) | Returns the montage for the given attack direction. |
 
 ---
 
 ## Executions
 
-<details>
-<summary>ExecutionsAttacks</summary>
+| Property | Description |
+|----------|-------------|
+| ExecutionsAttacks | Defines execution attacks that usually require a special button. Conditions like stun or distance must be met. |
 
-Defines execution attacks that usually require a special button.  
-Conditions like stun or distance must be met for execution to succeed.
+### ExecutionWrapper Members
 
-### FExecutionWrapper Members
+| Property | Description |
+|----------|-------------|
+| ModifierAction | Optional input to trigger execution. |
+| ExecutionMontage | Montage played for this execution attack. |
+| ExecutionTag | Tag used to define the reaction for this execution. |
+| bRotateTargetToFaceForExecution | Whether the target rotates to face the attacker during execution. |
+| ExecutionerRelativeLocation | Location where attacker will snap to perform the execution. |
+| StandingDirection | Required attacker direction relative to target for execution to be valid. |
+| StandingDistance | Maximum allowed distance to perform this execution. Actual distance must be ≤ StandingDistance. |
 
-<details>
-<summary>ModifierAction</summary>
-
-- Optional input to trigger execution.
-
-</details>
-
-<details>
-<summary>ExecutionMontage</summary>
-
-- Montage played for this execution attack.
-
-</details>
-
-<details>
-<summary>ExecutionTag</summary>
-
-- Tag used to define the reaction for this execution.
-
-</details>
-
-<details>
-<summary>bRotateTargetToFaceForExecution</summary>
-
-- Whether the target rotates to face the attacker during execution.
-
-</details>
-
-<details>
-<summary>ExecutionerRelativeLocation</summary>
-
-- Location where attacker will snap to perform the execution.
-
-</details>
-
-<details>
-<summary>StandingDirection</summary>
-
-- Required attacker direction relative to target for execution to be valid.
-
-</details>
-
-<details>
-<summary>StandingDistance</summary>
-
-- Maximum allowed distance to perform this execution. Actual distance must be ≤ StandingDistance.
-
-</details>
-
-</details>
-
-<details>
-<summary>ExecutionReactions</summary>
-
-- Maps execution tags to `FHybridReaction`.  
-- Allows directional reaction montages to play in sync with execution attacks.
-
-</details>
+| Property | Description |
+|----------|-------------|
+| ExecutionReactions | Maps execution tags to HybridReaction. Allows directional reaction montages to play in sync with execution attacks. |
