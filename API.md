@@ -7,7 +7,7 @@ All functions listed here are exposed to Blueprint for you to use.
 
 | Function | Description |
 |----------|-------------|
-| **PreformAttack(int32 AttackTypeIndex, bool PreformExecutionIfAvailable)** → `bool` | Attempts to perform an attack based on the selected attack type index. If `PreformExecutionIfAvailable` is true, will trigger an execution attack if the target is in an executable state. Returns `true` if the attack starts successfully. |
+| **PreformAttack(int32 AttackTypeIndex, bool PreformExecutionIfAvailable)** → `bool` | Attempts to perform an attack based on the selected attack type index. If `PreformExecutionIfAvailable` is true, will trigger an execution attack if the target is in an executable state. Returns `true` if the attack starts successfully. use with enemy AI only. |
 | **InitalizeComponentForAI()** → `void` | Prepares the combat component for AI-controlled characters (e.g., sets up default values or AI-specific logic). |
 | **GetMaxHealth()** → `float` | Returns the character’s maximum health value. |
 | **GetCurrentHealth()** → `float` | Returns the character’s current health value. |
