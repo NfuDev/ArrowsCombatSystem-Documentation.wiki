@@ -39,6 +39,8 @@
 | AttackTag | Attack type tag this modifier applies to. |
 | AttacksList | Animation montages applied when this modifier is active. |
 
+#### Attack Chains and Quick Press Pattern
+
 | Property | Description |
 |----------|-------------|
 | Attack Chains | Defines chains of attacks using tags from `AttacksTypes`. Animations will follow the sequence of tags instead of default attacks. |
