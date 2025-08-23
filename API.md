@@ -61,11 +61,11 @@ Configure how the component finds and selects targets for attacks.
 
 | Property | Description |
 |---|---|
-| **TargetFilterType** | (`ETargetFilterType`) An enum that defines how we are filtering the targets. |
-| **TargetExecutionPolicy** | (`ETargetExecutionPolicy`) An enum that defines wither if we always execute the target and potential snap to location or check if the attacker is in correct location then execute. |
+| **TargetFilterType** | defines how we are filtering the targets. |
+| **TargetExecutionPolicy** | defines wither if we always execute the target and potential snap to location or check if the attacker is in correct location then execute. |
 | **DistanceToTraceForTargets** | The maximum distance the component will trace forward to find potential targets. |
 | **GeneralDirectionWidth** | The width of the cone trace used for finding targets. This trace is always oriented towards the player's input direction. |
-| **TargetsObjectType** | An array of `EObjectTypeQuery` enums that specifies which physics object types should be considered valid targets. |
+| **TargetsObjectType** | An array of enums that specifies which physics object types should be considered valid targets. |
 
 ---
 
