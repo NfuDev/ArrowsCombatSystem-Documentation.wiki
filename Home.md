@@ -1,17 +1,15 @@
 # Arrows Combat Plugin
 
-**Arrows Combat**Revolutionize your Unreal Engine combat development. This highly optimized, plug-and-play plugin provides a complete and customizable combat system, ideal for rapid prototyping and full-scale production in hack-and-slash, adventure, and action games. Experience unparalleled flexibility and performance right out of the box.
-
+**Arrows Combat** revolutionizes Unreal Engine combat development. This highly optimized, plug-and-play plugin provides a complete and customizable combat system, ideal for rapid prototyping or full-scale production in hack-and-slash, adventure, and action games. Enjoy flexibility and performance straight out of the box.
 
 ---
 
 ## ✨ Features
-- Attach **`UArrowsCombatComponent`** to any character to give it combat capabilities.
-- Define attacks and executions via **DataTables** (`FAttackRow`, `FExecutionRow`).
-- Supports **combos, input buffering, and reaction syncing**.
-- Provides **Blueprint utility functions** through `UArrowsCombatBlueprintLibrary`.
-- Includes a set of **custom AnimNotifyStates** for handling input dead zones, damage periods, reactions, and execution syncing.
-- Integrated with **Unreal’s Motion Warping system** for smooth combat-driven root motion.
+- Attach **ArrowsCombatComponent** to any character to enable combat capabilities.
+- Use **Fighting Style** assets to define attack rules, execution conditions, and animation flow. These assets allow montages to be reused across multiple characters sharing the same style.
+- Supports **combos, input buffering, and reaction syncing** for responsive combat.
+- Includes **custom AnimNotifyStates** for managing input dead zones, damage periods, hit reactions, and execution syncing.
+- Fully compatible with **Unreal’s Motion Warping system** for smooth, combat-driven root motion.
 
 ---
 
@@ -23,11 +21,12 @@
 ---
 
 ## 🚀 Quick Start
-1. Add a **`UArrowsCombatComponent`** to your character.
-2. Create a **DataTable** using `FAttackRow` to define attack montages and properties.
-3. In your animation montages, add the provided **combat notifies** (e.g., `UDamagePeriod`, `UInputDeadZone`).
-4. Use **`StartAttack`** or other exposed Blueprint functions to trigger combat actions.
-5. Bind to the component’s events (e.g., **OnAttackStarted**, **OnAttackEnded**) to react in Blueprint.
+1. Add an **ArrowsCombatComponent** to your character.
+2. Create **Body Definition** and **Fighting Style** assets and populate them with attack, execution, and reaction data.
+3. Assign the assets to the component.
+4. Add the provided **combat notifies** (e.g., DamagePeriod, InputDeadZone) to your animation montages.
+5. Trigger combat actions using **StartAttack** or other exposed functions.
+6. Bind to component events (e.g., OnAttackStarted, OnAttackEnded) in Blueprint to react to combat events.
 
 ---
 
@@ -35,5 +34,3 @@
 - [API Reference](API)
 - [Fighting Style](FightingStyle)
 - [Anim Notifies](Notifies)
-
----
