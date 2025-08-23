@@ -61,10 +61,10 @@ Configure how the component finds and selects targets for attacks.
 
 | Property | Description |
 |---|---|
-| **TargetFilterType** | (`ETargetFilterType`) An enum that filters potential targets (e.g., enemies, allies, all). |
-| **TargetExecutionPolicy** | (`ETargetExecutionPolicy`) An enum that determines which target to select when multiple are found (e.g., closest, lowest health). |
-| **DistanceToTraceForTargets** | The maximum distance (in cm) the component will trace forward to find potential targets. |
-| **GeneralDirectionWidth** | The width (in degrees) of the cone trace used for finding targets. This trace is always oriented towards the player's input direction. |
+| **TargetFilterType** | (`ETargetFilterType`) An enum that defines how we are filtering the targets. |
+| **TargetExecutionPolicy** | (`ETargetExecutionPolicy`) An enum that defines wither if we always execute the target and potential snap to location or check if the attacker is in correct location then execute. |
+| **DistanceToTraceForTargets** | The maximum distance the component will trace forward to find potential targets. |
+| **GeneralDirectionWidth** | The width of the cone trace used for finding targets. This trace is always oriented towards the player's input direction. |
 | **TargetsObjectType** | An array of `EObjectTypeQuery` enums that specifies which physics object types should be considered valid targets. |
 
 ---
@@ -75,10 +75,10 @@ Properties related to dealing and receiving damage, poise, and stun effects.
 | Property | Description |
 |---|---|
 | **DamageAmount** | The base amount of damage this component's attacks will deal on a successful hit, can be updated at runtime see the (API). |
-| **PoiseReductionPerHit** | The amount of poise damage an attack will inflict. When a character's poise reaches zero, they become stunned. |
+| **PoiseReductionPerHit** | The amount of poise damage an attack will inflict. When a character's poise reaches zero or below the critical percentage defined in the body definition , they become stunned. |
 | **PoiseRegenSpeed** | The rate at which poise regenerates per second after the initial delay. |
-| **PoiseRegenInitialDelay** | The delay (in seconds) after taking poise damage before poise begins to regenerate. |
-| **StunDuration** | The time (in seconds) the character remains stunned after their poise is broken. |
+| **PoiseRegenInitialDelay** | The delay after taking poise damage before poise begins to regenerate. |
+| **StunDuration** | The time the character remains stunned after their poise is broken. |
 | **bRotateToFaceAttacker** | If `true`, the character will automatically rotate to face their attacker upon taking damage. This is useful if you only have forward-facing hit reaction animations. |
 
 ---
@@ -91,7 +91,7 @@ Control how character movement and rotation are handled during attacks.
 | **bUseInputDirectionToDirectAttack** | If `true`, attacks are aimed based on the player's input direction rather than the character's current facing direction. |
 | **OrientAttackToInputs** | If `true`, the character can be rotated using player input during an attack animation. This allows for more dynamic aiming while locked in an attack. |
 | **bIgnoreRootMotion** | If `true`, root motion is temporarily disabled at the start of an attack to allow for faster, input-driven rotation. |
-| **RootMotionIgnoreTime** | The duration (in seconds) that root motion will be ignored if `bIgnoreRootMotion` is enabled. |
+| **RootMotionIgnoreTime** | The duration that root motion will be ignored if `bIgnoreRootMotion` is enabled. |
 | **bUseCustomMotionWarpingLogics** | If `true`, the component will fire the `PreMotionWarping` and `PostMotionWarping` delegates, allowing you to implement your own motion warping logic. If `false`, the component uses its internal warping logic. |
 | **WarpingDistance** | The ideal distance from the target's root to maintain when using the component's internal motion warping logic. |
 
@@ -102,9 +102,9 @@ Adjust the timing windows for combos, parries, and hit counters.
 
 | Property | Description |
 |---|---|
-| **QuickPatternDeadZone** | The time window (in seconds) for players to press the next button in a combo sequence. Smaller values require faster input. |
-| **ParryWindow** | The time (in seconds) before an attack lands where pressing the block button will result in a parry instead of a normal block. |
-| **HitCounterResetDelay** | The time (in seconds) of inactivity before the combo hit counter resets to zero. |
+| **QuickPatternDeadZone** | The time window for players to press the next button in a combo sequence. Smaller values require faster input. |
+| **ParryWindow** | The time before an attack lands where pressing the block button will result in a parry instead of a normal block. |
+| **HitCounterResetDelay** | The time of inactivity before the combo hit counter resets to zero. |
 | **MaxAttackChainLength**| The maximum number of attacks that can be chained together in a single combo. |
 
 ---
