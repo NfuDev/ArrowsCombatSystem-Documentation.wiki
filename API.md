@@ -10,7 +10,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **PreformAttack(int32 AttackTypeIndex, bool PreformExecutionIfAvailable)** → `bool` | Attempts to perform an attack based on the selected attack type index. If `PreformExecutionIfAvailable` is true, will trigger an execution attack if the target is in an executable state. Returns `true` if the attack starts successfully. use with enemy AI only. |
 | **InitalizeComponentForAI()** → `void` | Prepares the combat component for AI-controlled characters (e.g., sets up default values and AI-specific logic). |
 | **SetModifirePressed(`int32 index`, `Pressed?`)** → `void` | Call to simulate modifier key pressed the index for the modifier which you want to activate, and `Pressed` to choose to press or release a modifier. |
-| **PreformQuickPatternAttack(`FName Pattern`)** → `void` | Called to directly play an animation from the quick press pattern attacks list, the Pattern which you want to use. |
+| **PreformQuickPatternAttack(`FName Pattern`)** → `void` | Called to directly play an animation from the quick press pattern attacks list, `Pattern` is the selected pattern which you want to use. |
 
 | Function | Description |
 |----------|-------------|
