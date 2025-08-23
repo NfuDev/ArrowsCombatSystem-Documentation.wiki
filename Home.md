@@ -21,7 +21,7 @@
 4. Add the provided **combat notifies** (e.g., DamagePeriod, InputDeadZone) to your animation montages.
 5. Bind to the exposed Delegates the logics you need for each case (e.g, OnOwnerDied, OnPreformedExecution...).
 
-### with that you are ready to play in PIE and test your fighting style , the system does all the inputs binding behind the scene for you.
+<small><i><u>with that you are ready to play in PIE and test your fighting style , the system does all the inputs binding behind the scene for you.</u></i></small>
 ---
 
 ## 📖 Documentation
@@ -29,5 +29,6 @@
 - [Fighting Style](FightingStyle)
 - [Anim Notifies](Notifies)
 
+##Copyright Arrows Interactive Systems, nightfall16@2025. All Rights Reserved.
 ---
 <img width="527" height="258" alt="image" src="https://github.com/user-attachments/assets/fdee4493-22e3-4686-889d-7238e5655422" />
