@@ -2,6 +2,8 @@
 
 **Arrows Combat** revolutionizes Unreal Engine combat development. This highly optimized, plug-and-play plugin provides a complete and customizable combat system, ideal for rapid prototyping or full-scale production in hack-and-slash, adventure, and action games. Enjoy flexibility and performance straight out of the box.
 
+<img width="128" height="128" alt="Icon128" src="https://github.com/user-attachments/assets/2e04d47c-a493-402a-9292-b32ea810acc6" />
+
 ---
 
 ## ✨ Features
