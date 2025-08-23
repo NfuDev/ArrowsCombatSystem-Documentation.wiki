@@ -43,3 +43,19 @@ the reactions has two types , by `tag` or `by angle and distance`, and by tag it
 
 the damage tag is set here in the damage period notify that you must have in each attack.
 <img width="1080" height="574" alt="image" src="https://github.com/user-attachments/assets/e4ccdc66-ab60-4288-b4dd-4fac7cc11432" />
+
+
+---
+# Executions 
+this is the special attack that is preformed if the target is `stunned`  and here how it is set.
+* set the input action.
+* set the execution animation.
+* set a tag for it , this tag is used to define the execution reaction later.
+* set wither to rotate to face the target or not , useful if the special attack requires synced animations (special attack and reaction)
+so they play together from correct places , and talking about places also you set the relative location from the target to snap to before playing the special attack.
+* set the rules in which this special attack should be executed , the direction defines where the attacker should be standing relative to the target 
+here it says `forward` means infront of the target it uses a spectrum of 45 degrees , and then define the distance away from the target 
+if the actual distance is less or equals to this defined distance the attacker will preform special attack.
+ 
+<img width="1062" height="645" alt="image" src="https://github.com/user-attachments/assets/b51ca16d-633a-4292-963a-1ad4f4de72b3" />
+
