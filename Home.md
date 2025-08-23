@@ -19,9 +19,7 @@
 2. Create **Body Definition** and **Fighting Style** assets and populate them with attack, execution, and reaction data.
 3. Assign the assets to the component.
 4. Add the provided **combat notifies** (e.g., DamagePeriod, InputDeadZone) to your animation montages.
-5. Trigger combat actions using **StartAttack** or other exposed functions.
-6. Bind to component events (e.g., OnAttackStarted, OnAttackEnded) in Blueprint to react to combat events.
-
+5. Bind to the exposed Delegates the logics you need for each case (e.g, OnOwnerDied, OnPreformedExecution...).
 ---
 
 ## 📖 Documentation
