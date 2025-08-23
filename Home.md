@@ -20,6 +20,8 @@
 3. Assign the assets to the component.
 4. Add the provided **combat notifies** (e.g., DamagePeriod, InputDeadZone) to your animation montages.
 5. Bind to the exposed Delegates the logics you need for each case (e.g, OnOwnerDied, OnPreformedExecution...).
+
+with that you are ready to play in PIE and test your fighting style , the system does all the inputs binding behind the scene for you.
 ---
 
 ## 📖 Documentation
