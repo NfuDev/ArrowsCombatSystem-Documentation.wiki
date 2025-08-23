@@ -39,7 +39,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ExtraCanBeDamageCondition()** → `bool` | (Event) Overrideable condition to determine if the character can currently take damage. Default returns true. |
 ---
 
-# Combat Delegates API
+# ArrowsCombatComponent — Combat Delegates API
 
 | Delegate / Event | Description |
 |-----------------|-------------|
