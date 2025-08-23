@@ -5,7 +5,7 @@
 ---
 
 ## ✨ Features
-- Attach **ArrowsCombatComponent** to any character to enable combat capabilities.
+- Attach **ArrowsCombatComponent** to any character to enable combat capabilities with no extra coding required.
 - Use **Fighting Style** assets to define attack rules, execution conditions, and animation flow. These assets allow montages to be reused across multiple characters sharing the same style.
 - Supports **combos, input buffering, and reaction syncing** for responsive combat.
 - Includes **custom AnimNotifyStates** for managing input dead zones, damage periods, hit reactions, and execution syncing.
