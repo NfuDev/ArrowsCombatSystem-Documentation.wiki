@@ -1,8 +1,3 @@
-# FightingStyle Wiki
-
-This page documents all properties of the `FightingStyle` asset, including nested structs, with explanations suitable for users working in the editor.
-
----
 
 ## Preview
 
