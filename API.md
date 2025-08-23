@@ -35,6 +35,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **SetMaxChainableAttackNumber(int32 NewValue)** → `void` | Sets how many attacks can be chained together in a combo. |
 | **SetIsBlocking(bool bIsBlocking, ECriticalBlockBehaviour CriticalBlockBehaviour)** → `void` | Enables or disables blocking. If enabled, determines whether critical block behavior is active. |
 | **GetHitActorsForDamagePeriod(...)** → `TArray<FHitResult>` | (Event) Called during an attack’s active damage window to determine which actors are hit. Must be implemented in Blueprint. |
+| **TryApplyDamageToTraceTargets(...)** → `void` | Call after your custom trace logics if you are not using the damage period for damage handling good for using third party tools for tracing like `MeleeWeaponDamageSystem` which has a pretty cool collision detection that's has custom tick to never miss targets in animations that has fast motion. |
 | **ExtraCanAttackCondition()** → `bool` | (Event) Overrideable condition to determine if an attack can start. Default returns true. |
 | **ExtraCanBeDamageCondition()** → `bool` | (Event) Overrideable condition to determine if the character can currently take damage. Default returns true. |
 
