@@ -37,7 +37,7 @@ this is the quick pattern window you set this in "CombatComponent->Settings"
 
 ---
 
-# Hit Reactions
+#### Hit Reactions
 the reactions has two types , by `tag` or `by angle and distance`, and by tag it uses the damage tag to decide what to play as a reaction of specific atack.
 <img width="1066" height="250" alt="image" src="https://github.com/user-attachments/assets/4382d985-3984-4774-a96a-2c98bb6fbe27" />
 
@@ -46,7 +46,7 @@ the damage tag is set here in the damage period notify that you must have in eac
 
 
 ---
-# Executions 
+#### Executions 
 this is the special attack that is preformed if the target is `stunned`  and here how it is set.
 * set the input action.
 * set the execution animation.
