@@ -38,3 +38,23 @@ All functions listed here are exposed to Blueprint.
 | **ExtraCanAttackCondition()** → `bool` | (Event) Overrideable condition to determine if an attack can start. Default returns true. |
 | **ExtraCanBeDamageCondition()** → `bool` | (Event) Overrideable condition to determine if the character can currently take damage. Default returns true. |
 ---
+
+# ⚡ Combat Delegates API
+
+| Delegate / Event | Description |
+|-----------------|-------------|
+| PreMotionWarping | Called to prepare motion warping target. Triggered if `use custom motion warping` is enabled. Passes the target actor. |
+| PostMotionWarping | Called to clear motion warping targets. Not needed if `bUseCustomMotionWarpingLogics` is false. |
+| OnDamagePeriodStared | Triggered at the start of a damage period. Use to implement custom trace logic, like melee weapon sweeps. |
+| OnDamagePeriodEnded | Triggered at the end of a damage period. Use to stop custom trace logic. |
+| OnTakeDamage | Called when the owner took damage. Provides the attacker component, hit direction, attack tag, and hit info. |
+| OnOnwerStun | Called when the owner's poise reaches critical, putting them in a stun state. Use for custom animation, VFX, etc. |
+| OnOnwerStunFinished | Called when the owner regains consciousness after a stun. |
+| OnOnwerDied | Called when the owner dies. Use for death animations or ragdoll. |
+| OnOwnerGotExecuted | Triggered when the owner is executed (special attack on stunned owner). Execution does not imply death. Use for health logic or killing if desired. |
+| OnwerExecutionRactionStarted | Called once the owner starts an execution reaction montage. Useful for preventing AI from attacking during this period. |
+| OnSuccessfullHitToTarget | Counts hits on a target. Useful for hack-and-slash hit counters and related boost mechanics. |
+| OnHitCounterReset | Triggered when the hit counter is reset. |
+| OnAttacksChainUpdated | Called when attack chains are updated. Passes the updated chain as a string. |
+| OnGotParried | Called when the owner’s attack is blocked in a critical timing, allowing the target to perform a counter-attack. |
+| OnPreformedParry | Called when the owner successfully parries an attack. Passes the parried attack name for animation selection. |
