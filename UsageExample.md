@@ -59,3 +59,6 @@ if the actual distance is less or equals to this defined distance the attacker w
  
 <img width="1062" height="645" alt="image" src="https://github.com/user-attachments/assets/b51ca16d-633a-4292-963a-1ad4f4de72b3" />
 
+#### Execution Reactions 
+define a reaction for each direction that `Special Attack` is used on the owner of this fighting style.
+<img width="1108" height="347" alt="image" src="https://github.com/user-attachments/assets/92733490-faae-43d2-8b2a-b838f7fd2675" />
