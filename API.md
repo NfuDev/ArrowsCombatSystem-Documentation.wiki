@@ -1,4 +1,4 @@
-# ArrowsCombatComponent — API Reference
+# Functions Calls Reference
 
 The `ArrowsCombatComponent` provides combat logic for characters, including attacking, blocking, taking damage, poise, and execution logic.  
 All functions listed here are exposed to Blueprint for you to use.
@@ -40,7 +40,7 @@ All functions listed here are exposed to Blueprint for you to use.
 
 ---
 
-# ArrowsCombatComponent — Properties
+# Properties
 
 The `ArrowsCombatComponent` has several properties exposed in the editor under the "Settings" category. These allow you to customize its behavior without changing any code.
 
