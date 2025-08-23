@@ -10,7 +10,7 @@
 - Supports **combos, input buffering, and reaction syncing** for responsive combat.
 - Includes **custom AnimNotifyStates** for managing input dead zones, damage periods, hit reactions, and execution syncing.
 - Can be used with enemy's AI with simple API
-- Fully compatible with **Unreal’s Motion Warping system** for smooth, combat-driven root motion.
+- Customized motion warping notifies for easy combat-driven root motion, and you don't have to worry about setting it up.
 
 ---
 
