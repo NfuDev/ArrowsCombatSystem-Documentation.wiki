@@ -33,7 +33,7 @@
 
 ## 📖 Documentation
 - [API Reference](API)
-- [Fighting Style](FightingStyle)
+- [Fighting Style](Fighting Style)
 - Data Types (coming soon)
 - Blueprint Library (coming soon)
 - Anim Notifies (coming soon)
