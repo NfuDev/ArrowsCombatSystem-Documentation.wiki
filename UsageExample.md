@@ -1,4 +1,4 @@
-#### Setting up regular attacks 
+# Setting up regular attacks 
 <img width="1101" height="574" alt="image" src="https://github.com/user-attachments/assets/1b79f864-8f2c-420e-857b-83a8447ce66a" />
 
 in the attacks types array you can define different types and associated buttons to trigger them , like `Light Attacks` and `Heavy Attacks`.
@@ -6,7 +6,7 @@ here i decided to make `punches` and `kicks`, this tag is used later for chainin
 once you set the input button and the attack tag then you define a list of attacks to use for the combo (e.g `light attack combo' and so on)
 
 ---
-#### Attacks modifier 
+## Attacks modifier 
 <img width="1099" height="379" alt="image" src="https://github.com/user-attachments/assets/5b796bbb-ad0c-4f40-9e1d-41576da5fd07" />
 
 the modifier takes an attack tag and a list of attacks , and an input action to alter the combo path when this button is pressed and the combo will
@@ -17,14 +17,14 @@ continue using the remaining of this list as long as the modifier button is pres
 in the diagram above it shows how this thing works in a higher level , for now ignore the `PressPatternCheck` until we reach that part in the system.
 
 ---
-#### Chain Attacks 
+## Chain Attacks 
 the `AttackTag` you defined earlier in the regular attacks lists , are used here to define special attacks that occur in certain sequences 
 in this map you define the sequences and what attack to play if this is detected.
 
 <img width="1085" height="116" alt="image" src="https://github.com/user-attachments/assets/ec9a7a6c-fd23-4b69-be92-bfe82e43ac38" />
 
 ---
-#### Quick Press Pattern 
+## Quick Press Pattern 
 
 here we define a key vs input , and then you can chain those keys together to make special attacks.
 the difference between those two is this has a window if you managed to do the pattern within this window it will happen other wise wont
@@ -37,7 +37,7 @@ this is the quick pattern window you set this in "CombatComponent->Settings"
 
 ---
 
-#### Hit Reactions
+## Hit Reactions
 the reactions has two types , by `tag` or `by angle and distance`, and by tag it uses the damage tag to decide what to play as a reaction of specific atack.
 <img width="1066" height="250" alt="image" src="https://github.com/user-attachments/assets/4382d985-3984-4774-a96a-2c98bb6fbe27" />
 
@@ -46,7 +46,7 @@ the damage tag is set here in the damage period notify that you must have in eac
 
 
 ---
-#### Executions 
+# Executions 
 this is the special attack that is preformed if the target is `stunned`  and here how it is set.
 * set the input action.
 * set the execution animation.
@@ -59,6 +59,6 @@ if the actual distance is less or equals to this defined distance the attacker w
  
 <img width="1062" height="645" alt="image" src="https://github.com/user-attachments/assets/b51ca16d-633a-4292-963a-1ad4f4de72b3" />
 
-#### Execution Reactions 
+## Execution Reactions 
 define a reaction for each direction that `Special Attack` is used on the owner of this fighting style.
 <img width="1108" height="347" alt="image" src="https://github.com/user-attachments/assets/92733490-faae-43d2-8b2a-b838f7fd2675" />
