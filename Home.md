@@ -14,13 +14,6 @@
 
 ---
 
-## 📦 Installation
-1. Copy the `ArrowsCombat` plugin folder into your project’s `Plugins/` directory.
-2. Enable **Arrows Combat** in the **Plugins** menu inside Unreal Editor.
-3. Restart the editor.
-
----
-
 ## 🚀 Quick Start
 1. Add an **ArrowsCombatComponent** to your character.
 2. Create **Body Definition** and **Fighting Style** assets and populate them with attack, execution, and reaction data.
