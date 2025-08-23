@@ -33,12 +33,14 @@ but the chained attacks needs each attack to be executed (no need to reach the e
 <img width="1088" height="317" alt="image" src="https://github.com/user-attachments/assets/bb843e12-2b94-415a-a832-34c79f57d4a9" />
  
 this is the quick pattern window you set this in "CombatComponent->Settings"
+
 <img width="547" height="280" alt="image" src="https://github.com/user-attachments/assets/4bc45cee-07d7-4fc5-94f1-9074bb872de9" />
 
 ---
 
 ## Hit Reactions
 the reactions has two types , by `tag` or `by angle and distance`, and by tag it uses the damage tag to decide what to play as a reaction of specific atack.
+
 <img width="1066" height="250" alt="image" src="https://github.com/user-attachments/assets/4382d985-3984-4774-a96a-2c98bb6fbe27" />
 
 the damage tag is set here in the damage period notify that you must have in each attack.
@@ -61,4 +63,21 @@ if the actual distance is less or equals to this defined distance the attacker w
 
 ## Execution Reactions 
 define a reaction for each direction that `Special Attack` is used on the owner of this fighting style.
+
 <img width="1108" height="347" alt="image" src="https://github.com/user-attachments/assets/92733490-faae-43d2-8b2a-b838f7fd2675" />
+
+---
+# Required implementations
+
+this is required to be implemented for the hit detection to work , here you can have your own tracing logics and send back the results to the combat component, in this example i used the attack tag to find a socket to trace from.
+how:
+* i added sockets in my skeletal mesh with same names as the attack tag in the damage period (this as we defined earlier this is the damage tag)
+* used the attack tag in this function to find a socket location to trace from.
+
+the attack type will give you what type of attack is being used like a punch or a kick or what ever tags you have in the main fighting style
+<img width="1520" height="680" alt="image" src="https://github.com/user-attachments/assets/2ee44b3c-0ec0-4856-a7b2-e4427cdcd04b" />
+ 
+# Overridable 
+
+this one is optional, you can use to add extra conditions for attacking not only the conditions the system has, so you can make it so if you don't have a <b>sword equipped to not be able to attack with a sword fighting style</b>
+<img width="1463" height="618" alt="image" src="https://github.com/user-attachments/assets/4f346f1e-1aee-4f77-a091-2a79f978dce1" />
