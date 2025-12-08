@@ -45,6 +45,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ExtraCanAttackCondition()** → `bool` | (Event) Overrideable condition to determine if an attack can start. Default returns true. |
 | **ExtraCanBeDamageCondition()** → `bool` | (Event) Overrideable condition to determine if the character can currently take damage. Default returns true. |
 
+
 ---
 
 # Properties
@@ -87,6 +88,7 @@ Properties related to dealing and receiving damage, poise, and stun effects.
 | **PoiseRegenInitialDelay** | The delay after taking poise damage before poise begins to regenerate. |
 | **StunDuration** | The time the character remains stunned after their poise is broken. |
 | **bRotateToFaceAttacker** | If `true`, the character will automatically rotate to face their attacker upon taking damage. This is useful if you only have forward-facing hit reaction animations. |
+| **UseCustomExecution** | used to define if you want to let the system choose the exection montage and align the targets and the attacker or use custom method if true then the system will not check for any thing but passes the targert in the "OnOwnerPreformExecution" Event. make sure if used any custom animations to use proper execution notifies. |
 
 ---
 
@@ -146,3 +148,4 @@ Visualization properties to help debug targeting and traces. These options have 
 | OnAttacksChainUpdated | Called when attack chains are updated. Passes the updated chain as a string. |
 | OnGotParried | Called when the owner’s attack is blocked in a critical timing, allowing the target to perform a counter-attack. |
 | OnPreformedParry | Called when the owner successfully parries an attack. Passes the parried attack name for animation selection. |
+| OnAttackIntention| Invoked at the start of every new attack. Provides complete metadata about the incoming attack, including: the attack's damage radius, its temporary damage tag, and whether the attack is classified as a wide or long strike. Important: the damage tag provided here is used *exclusively* for parry/dodge logic. It is NOT tied to the reaction system. Reaction-by-tag behavior must be defined inside the Fighting Style; this delegate does not participate in that workflow. This delegate is typically called on the intended target. It notifies the target that the owner of this component is about to execute an attack with the specified tag, radius, height (high/low), and shape (wide/long). Targets can use this information to evaluate parry, dodge, or avoidance decisions. Enemy AI is expected to handle this callback as well. |
