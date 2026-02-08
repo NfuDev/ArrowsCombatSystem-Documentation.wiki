@@ -156,3 +156,12 @@ Visualization properties to help debug targeting and traces. These options have 
 | OnGotParried | Called when the owner’s attack is blocked in a critical timing, allowing the target to perform a counter-attack. |
 | OnPreformedParry | Called when the owner successfully parries an attack. Passes the parried attack name for animation selection. |
 | OnAttackIntention| Invoked at the start of every new attack. Provides complete metadata about the incoming attack, including: the attack's damage radius, its temporary damage tag, and whether the attack is classified as a wide or long strike. `Important: the damage tag provided here is used *exclusively* for parry/dodge logic. It is NOT tied to the reaction system Reaction-by-tag behavior must be defined inside the Fighting Style, this delegate does not participate in that workflow.` `This delegate is typically called on the intended target.` It notifies the target that the owner of this component is about to execute an attack with the specified tag, radius, height (high/low), and shape (wide/long). Targets can use this information to evaluate parry, dodge, or avoidance decisions. Enemy AI is expected to handle this callback as well. |
+
+> **Intentions Notes:**
+> the on attack intention is called on the target, the target receive this delegate and can check the flags and the tags to decide proper action
+> or if the attacker was an enemy then you can use this to spawn indicator widget on the enemy head like sekiro attacks indicators.
+> or if the attacker was the player then you can put dodge and perry logics on the boss enemy AI and so on.
+
+<img width="1104" height="759" alt="image" src="https://github.com/user-attachments/assets/be96c66a-ae09-422d-ae86-7d9d08c5d7fd" />
+
+
