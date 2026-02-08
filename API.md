@@ -12,6 +12,13 @@ All functions listed here are exposed to Blueprint for you to use.
 | **SetModifirePressed(`int32 index`, `Pressed?`)** → `void` | Call to simulate modifier key pressed, `index` is the index for the modifier which you want to activate, and `Pressed` to choose to press or release a modifier. |
 | **PreformQuickPatternAttack(`FName Pattern`)** → `void` | Called to directly play an animation from the quick press pattern attacks list, `Pattern` is the selected pattern which you want to use. |
 
+
+> **Note**
+>  
+> All getter functions listed below are **BlueprintImplementableEvents**.  
+> This allows you to bind them to **custom health attributes**, such as GAS-based
+> health, stamina, poise, or any other gameplay-specific system.
+
 | Function | Description |
 |----------|-------------|
 | **GetMaxHealth()** → `float` | Returns the character’s maximum health value. |
