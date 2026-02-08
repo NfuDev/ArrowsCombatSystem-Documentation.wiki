@@ -60,7 +60,7 @@ These properties define the fundamental assets and attributes used by the compon
 | Property | Description |
 |---|---|
 | **FightingStyle** | The `FightingStyle` asset that dictates the character's available attacks, combos, and combat animations. |
-| **BodyAttributes** | The `BodyAttributes` asset that defines core stats like maximum health and poise. |
+| **BodyAttributes** | The `BodyAttributes` asset that defines core stats like maximum health and poise. [Deprecated, now we use overridable functions to help integrate with GAS attributes.] |
 
 ---
 
@@ -141,7 +141,7 @@ Visualization properties to help debug targeting and traces. These options have 
 | OnOnwerStun | Called when the owner's poise reaches critical, putting them in a stun state. Use for custom animation, VFX, etc. |
 | OnOnwerStunFinished | Called when the owner regains consciousness after a stun. |
 | OnOnwerDied | Called when the owner dies. Use for death animations or ragdoll. |
-| OnOwnerGotExecuted | Triggered when the owner is executed (special attack on stunned owner). Execution does not imply death. Use for health logic or killing if desired. |
+| OnOwnerGotExecuted | called When the owner get executed, and the execution reaction is finished, execution doesn't mean death, unless the amount of damage was big enough to reduct the remaining health. it means a special attack done when the owner was stunned. |
 | OnwerExecutionRactionStarted | Called once the owner starts an execution reaction montage. Useful for preventing AI from attacking during this period. |
 | OnSuccessfullHitToTarget | Counts hits on a target. Useful for hack-and-slash hit counters and related boost mechanics. |
 | OnHitCounterReset | Triggered when the hit counter is reset. |
