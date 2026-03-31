@@ -11,6 +11,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **InitalizeComponentForAI()** → `void` | Prepares the combat component for AI-controlled characters (e.g., sets up default values and AI-specific logic). |
 | **SetModifirePressed(`int32 index`, `Pressed?`)** → `void` | Call to simulate modifier key pressed, `index` is the index for the modifier which you want to activate, and `Pressed` to choose to press or release a modifier. |
 | **PreformQuickPatternAttack(`FName Pattern`)** → `void` | Called to directly play an animation from the quick press pattern attacks list, `Pattern` is the selected pattern which you want to use. |
+| **DoingActionProbability(`FName Pattern`)** → `void` | Evaluates a probabilistic decision and routes execution accordingly. Given a Probability value (0–100), this function performs a random roll and triggers the corresponding execution branch: "Do"    → if the roll falls within the specified probability. "Dont"  → otherwise. Example usage: If an AI has a 50% chance to parry when attacked, pass 50.0f and implement the parry logic in the "Do" execution branch. |
 
 
 > **Note**
@@ -67,7 +68,7 @@ These properties define the fundamental assets and attributes used by the compon
 | Property | Description |
 |---|---|
 | **FightingStyle** | The `FightingStyle` asset that dictates the character's available attacks, combos, and combat animations. |
-| **BodyAttributes** | The `BodyAttributes` asset that defines core stats like maximum health and poise. [Deprecated, now we use overridable functions to help integrate with GAS attributes.] |
+| **BodyAttributes** | The `BodyAttributes` asset that defines core stats like maximum health and poise. [Deprecated, now we use overridable functions to help integrate with GAS attributes.] [DEPRECATED]|
 
 ---
 
@@ -110,6 +111,8 @@ Control how character movement and rotation are handled during attacks.
 | **RootMotionIgnoreTime** | The duration that root motion will be ignored if `bIgnoreRootMotion` is enabled. |
 | **bUseCustomMotionWarpingLogics** | If `true`, the component will fire the `PreMotionWarping` and `PostMotionWarping` delegates, allowing you to implement your own motion warping logic. If `false`, the component uses its internal warping logic. |
 | **WarpingDistance** | The ideal distance from the target's root to maintain when using the component's internal motion warping logic. |
+| **Used for Enemy AI** | set to true to initialize the component for enemey AI. |
+| **Use owner as Visual logs context** | if you want the combat logs to be categorized under combat component meaning all instances will show together or you want the logs in the visual logger to appear per character so you can see what the combat state was for that character at that time alone. |
 
 ---
 
