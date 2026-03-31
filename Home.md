@@ -22,7 +22,7 @@
 
 ## 🚀 Quick Start
 1. Add an **ArrowsCombatComponent** to your character.
-2. Create **Body Definition** and **Fighting Style** assets and populate them with attack, execution, and reaction data.
+2. [DEPRECATED] Create **Body Definition** and **Fighting Style** assets and populate them with attack, execution, and reaction data.
 3. Assign the assets to the component.
 4. Add the provided **combat notifies** (e.g., DamagePeriod, InputDeadZone) to your animation montages.
 5. Bind to the exposed Delegates the logics you need for each case (e.g, OnOwnerDied, OnPreformedExecution...).
