@@ -15,7 +15,8 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ArrowsEnemyAIAttack(`UObject* WorldContext`, `UArrowsCombatComponent* CombatComponent`, `int32 AttackTypeIndex`, `int32 AttacksCount`, `bool CancleWhenHit`, `bool PreformExecutionIfAvailable`)** → `UArrowsCombatEnemyAttack*` | Initiates a controlled sequence of AI attacks or simulated input presses. Executes a specified number of attacks (`AttacksCount`) using the given `AttackTypeIndex`. If `PreformExecutionIfAvailable` is true, execution attacks will be triggered when possible. `CancleWhenHit` determines whether the sequence is interrupted when the AI receives damage—disable it for uninterrupted behaviors (e.g., boss attacks). Can be used as an alternative to manual repeated calls (timers, notifies) for driving combo chains. Returns a handler object for the active attack sequence that can be used to cancel the sequence by calling Cancel Attacks. `the function is static function you don't get it by pulling from combat component reference but search directly by right click on empty graph`. the node will return cancel report enum so you can finish the state tree state properly for each case.|
 
 > **ArrowsEnemyAIAttack**
-<img width="845" height="616" alt="image" src="https://github.com/user-attachments/assets/8290eccf-8c07-44ac-ab4b-b043a4a0bd9f" />
+<img width="909" height="667" alt="image" src="https://github.com/user-attachments/assets/2fa376fa-a2c0-4f86-b6ee-08254ac09c0e" />
+
 
 ---
 
@@ -59,7 +60,7 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ExtraCanBeDamageCondition()** → `bool` | (Event) Overrideable condition to determine if the character can currently take damage. Default returns true. |
 | **ForceStunOwner()** → `void` | Forces the owning actor into a stunned state for a specified duration. Intended for scripted or non-standard stun scenarios where normal gameplay mechanics (e.g., parry) do not apply. For example: `Boss mechanics (e.g., destroying crystals to trigger a stun phase)` `Custom events that should guarantee a stun regardless of player interaction` Use this to explicitly override conditions and enforce a stun on the owner. |
 | **ResetCombatStates()** → `void` | use to reset the combat states , this is useful when you have some animations that are played from your side and they might interrupt the combat animations and might prevent some notifies from ending , so call this to make sure the combat system is not going to get stuck due to this. |
-
+| **GetNearTarget(...)** → `AActor*` | use to preform custom check for targets like if you want to trace and find a target that you want to do aim lock on. it does all the checks needed, checking near and doing cone checks. |
 
 ---
 
