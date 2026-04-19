@@ -47,5 +47,6 @@ _Custom motion warping notify for the combat system._
 | Property / Member | Description |
 |-----------------|-------------|
 | *(inherits from `UAnimNotifyState_MotionWarping`)* | Contains warping logic and can bind to custom events. Replaces Unreal Engine default motion warping if needed. |
+| *Override Movement Mode* | if the motion warping has some elevation we need to set movement mode to flying and to give you a short cut to fix this, set this to true when the notify i used for an animation that the character will jump and do stuff on air. |
 
 ---
