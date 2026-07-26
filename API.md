@@ -63,7 +63,17 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ForceStunOwner()** → `void` | Forces the owning actor into a stunned state for a specified duration. Intended for scripted or non-standard stun scenarios where normal gameplay mechanics (e.g., parry) do not apply. For example: `Boss mechanics (e.g., destroying crystals to trigger a stun phase)` `Custom events that should guarantee a stun regardless of player interaction` Use this to explicitly override conditions and enforce a stun on the owner. |
 | **ResetCombatStates()** → `void` | use to reset the combat states , this is useful when you have some animations that are played from your side and they might interrupt the combat animations and might prevent some notifies from ending , so call this to make sure the combat system is not going to get stuck due to this. |
 | **GetNearTarget(...)** → `AActor*` | use to preform custom check for targets like if you want to trace and find a target that you want to do aim lock on. it does all the checks needed, checking near and doing cone checks. |
+| **RegisterModifierCondition(...)** → `void*` | used with modifires that you defined to have condition based execution and not input base, you will pass a condition function here along side the modifire tag from the fighting style `the functions names list is contextual , it list's the functions on the graph that "RegisterModifierCondition" is called in so if you call this in your combat component it will list the functions there, and if you called this on the character event graph like getting combat component and then pull string and call this function, it will list all boolean functions that created by this node's function pin.` |
 
+> **RegisterModifierCondition**
+<img width="494" height="514" alt="image" src="https://github.com/user-attachments/assets/98e1b280-208d-4f36-820f-e64655d31804" />
+
+> Settings on fighting style
+
+<img width="947" height="456" alt="image" src="https://github.com/user-attachments/assets/fc06c8ba-664e-40c4-ae8e-ea275cc64602" />
+
+
+> you can press the pencil to edit the selected function , or you can press create new condition function to created from here or just create a function normally., the function should return a boolean and you can use it like if on air you can automatically modify the light attacks to on air attacks something like hack and slash games for example devil may cry.
 ---
 
 # Properties
@@ -177,4 +187,7 @@ Visualization properties to help debug targeting and traces. These options have 
 
 <img width="1104" height="759" alt="image" src="https://github.com/user-attachments/assets/be96c66a-ae09-422d-ae86-7d9d08c5d7fd" />
 
+> setting up broadcast intentions on the notify 
+
+<img width="1264" height="634" alt="image" src="https://github.com/user-attachments/assets/a84f5fd8-7b74-4e3a-a7e9-c0abea694995" />
 
