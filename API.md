@@ -63,7 +63,9 @@ All functions listed here are exposed to Blueprint for you to use.
 | **ForceStunOwner()** → `void` | Forces the owning actor into a stunned state for a specified duration. Intended for scripted or non-standard stun scenarios where normal gameplay mechanics (e.g., parry) do not apply. For example: `Boss mechanics (e.g., destroying crystals to trigger a stun phase)` `Custom events that should guarantee a stun regardless of player interaction` Use this to explicitly override conditions and enforce a stun on the owner. |
 | **ResetCombatStates()** → `void` | use to reset the combat states , this is useful when you have some animations that are played from your side and they might interrupt the combat animations and might prevent some notifies from ending , so call this to make sure the combat system is not going to get stuck due to this. |
 | **GetNearTarget(...)** → `AActor*` | use to preform custom check for targets like if you want to trace and find a target that you want to do aim lock on. it does all the checks needed, checking near and doing cone checks. |
-| **RegisterModifierCondition(...)** → `void*` | used with modifires that you defined to have condition based execution and not input base, you will pass a condition function here along side the modifire tag from the fighting style `the functions names list is contextual , it list's the functions on the graph that "RegisterModifierCondition" is called in so if you call this in your combat component it will list the functions there, and if you called this on the character event graph like getting combat component and then pull string and call this function, it will list all boolean functions that created by this node's function pin.` |
+| **RegisterModifierCondition(...)** → `void` | used with modifires that you defined to have condition based execution and not input base, you will pass a condition function here along side the modifire tag from the fighting style `the functions names list is contextual , it list's the functions on the graph that "RegisterModifierCondition" is called in so if you call this in your combat component it will list the functions there, and if you called this on the character event graph like getting combat component and then pull string and call this function, it will list all boolean functions that created by this node's function pin.` |
+| **RegisterExecutionCondition(...)** → `void` |  used for finishers and executions that you set the boolean for use conditions , so that they don't require stunned target. this one requires a function that takes in an [ Actor ] as a target and returns a [ Boolean ] for if we should preform the execution or not `like should we back stab or not.` the system will pass the target for you and you do your logics and checks for if the conditions are met or not and pass back the boolean to the system. |
+---
 
 > **RegisterModifierCondition**
 <img width="494" height="514" alt="image" src="https://github.com/user-attachments/assets/98e1b280-208d-4f36-820f-e64655d31804" />
@@ -74,6 +76,18 @@ All functions listed here are exposed to Blueprint for you to use.
 
 
 > you can press the pencil to edit the selected function , or you can press create new condition function to created from here or just create a function normally., the function should return a boolean and you can use it like if on air you can automatically modify the light attacks to on air attacks something like hack and slash games for example devil may cry.
+---
+
+> **RegisterExecutionCondition**
+
+<img width="537" height="419" alt="image" src="https://github.com/user-attachments/assets/d8c0e8e0-3bdf-4e3f-a011-a5a064a34b16" />
+
+> Setting in the fighting style
+
+<img width="798" height="287" alt="image" src="https://github.com/user-attachments/assets/76d88932-6d78-46eb-9feb-22dd2b2081ce" />
+
+> you can use custom execution option or regular one but the custom execution is recommended for multiplayer support. the input action can be any input, and if that input is pressed we don't check for stunned target but we use the condition you registered for this execution (back stab) and if it's true we preform that execution (back stabbing `darksouls` style) or what ever animation you have that is what guiding the combat looks. and if you have same inputs as the attacking inputs the execution checks will happen before the attacks starts so it gets priority over the normal attacks.
+
 ---
 
 # Properties
