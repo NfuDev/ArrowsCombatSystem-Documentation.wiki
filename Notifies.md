@@ -41,6 +41,18 @@ _Controls how long the target stays in execution reaction._
 
 ---
 
+## CombatFacingControl
+_enforces attacker to rotate to face certain direction during attacks , you can use this instead of root motion if you want enemies like the witcher style where they attack and rotate towards you or you towards your input direction and let the root motion moves you in the attack direction or you can have both running together , note that this notify will override the warping rotation when it is running so that the motion warping will only warp location and once this notify is done if there was remaining time in the motion warping notify it will resume warping to target location and rotation._
+
+| Property / Member | Description |
+|-----------------|-------------|
+| `RotationFaceOnNotifyEnd` | this option means that you want the rotation to lerp 0-1 from current to facing direction and when the notify is ended you are sure that the facing direction is on that direction for sure. useful for enemies that you want them to rotate when they start attacking and you have the notify end just before the damage starts so that you are sure they are not swinging randomly, this also assumes that the target rotation is not going to change and even if it's changed it will not react to it and will go to what ever value it was when the notify started. or if you left it as false then the notify will make the current rotation to keep chasing the target rotation even if the target rotation is changed. |
+| `Disable For AI` | if true this notify won't work on AI enemies ,this if you have shared animations between the player and some enemies and you want different behaviour on them , so that you can maybe put two of this notify on the same animation so that one works for the player and it has it's own player's settings and the other will work for the enemy.|
+| `Disable for player` | same thing for disable for AI |
+| `Facing Speed` | used for the second type of facing described in the `rotation face on notify end` if we are chasing some target value how much is the chasing speed. but if we used the first type for facing then how fast is defined by how short the notify duration is, so if the notify is 5 frames only then you will face the target direction in 5 frames only. |
+
+---
+
 ## CombatMotionWarping
 _Custom motion warping notify for the combat system._
 
