@@ -20,6 +20,20 @@ All functions listed here are exposed to Blueprint for you to use.
 <img width="909" height="667" alt="image" src="https://github.com/user-attachments/assets/2fa376fa-a2c0-4f86-b6ee-08254ac09c0e" />
 
 
+> ** AI preform attack chains
+>
+> this allows the enemy to do attack switching between different attack types ,like do a punch then a kick then punch or what ever
+> you can do this also in the other node by calling set attack type index during the node execution but this one is meant to be a more
+> straight forward way to do this.
+<img width="885" height="504" alt="image" src="https://github.com/user-attachments/assets/55b49d1b-e922-4da1-8567-247c96b270b1" />
+
+> or you can also have them in an array in some attack state in your enemy state tree and the enemy can select randomly or according to enemy phase
+
+<img width="704" height="166" alt="image" src="https://github.com/user-attachments/assets/8f20293e-8e38-4049-af0b-ac2af7a0e4aa" />
+
+> you can have one attack type called phase1 and it has let's say 10 attacks you can use the other node and provide phase1 or phase2 attack indexes 
+> and say how much attacks the enemy should do, and he will do them in sequence but if you want him to jump around from type to type you use the new node
+
 ---
 
 > **Note**
