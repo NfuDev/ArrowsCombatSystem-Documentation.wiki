@@ -22,6 +22,14 @@ _Handles damage ticks and tracing during attack animations._
 | Property / Member | Description |
 |-----------------|-------------|
 | `AttackTag` | Tag representing the attack being performed, used to determine damage logic. |
+| `DamageOverride` | this value if you have some animations that has different damage value from the main value set in the combat component settings. |
+| `DamageSocket` |  attachement socket for the shapes. |
+| `DamageShapes` | Tthis is meant to replace the old `GetHitActorsForDamagePeriod` function , here you define shapes that will be used for tracing for targets  this is also steps and sweeps so it works fine in high or low fps. you can use also different methods like the arrows weapon mesh or damage source components read more about them in the documentation. the mesh is meant to be used in the character if the shape is not defined by the animation notify but the weapon mesh it self or the damage source component which is meant for projectiles or what ever can cause damage.|
+| `SweepSettings` | the settings for the sweeping. like what object types to sweep for and so on. |
+| `bAllowRegisteredDamageSourceToSweep` | if you want during this damage period to not have the swords or any registered damage source to sweep, this if the animation doesn't use that damage source (sword) like imagine this is a final kick animation that happened after three sword slash animation , here you don't want the sword to sweep right ? but if you want you can leave this true. |
+| `bDrawShapesInEditor` | to preview the shapes used in the notify in the animation editor, but for the gameplay use the `SweepSettings` |
+| `bDrawOnlyDuringNotify` | wither you want the shapes only drawn during the notify or all the time, mostly if you have a sword you can have it all the time but if it is going to appear on animation pose that impact the floor and so on here it is logical to have it appear only at that time, but overall this won't change how it behave in the gameplay just for you to work with the animation editor and the notifies setup. |
+| `EditorShapeColor` | the color for the shapes if you have multiple damage notify in one animation , like if an animation has a 1-2 fast punches left and right, then you will have a damage notify for the right punch time and one for the left punch time , so you can have blue and red for them if you want to make them clear in the viewport. |
 
 ---
 
