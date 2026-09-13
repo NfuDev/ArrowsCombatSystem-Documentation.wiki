@@ -2,6 +2,17 @@
 
 ## InputDeadZone
 _Defines dead inputs zone to prevent spamming attacks during combo timing._
+| Property / Member | Description |
+|-----------------|-------------|
+| `BroadCastIntentions` | defines the behavior of attack intentions. |
+| `bAllowBroadcastingIntentions` | if this notify should broadcast the attack intentions. |
+
+> ## the attack intention is sent to the target to notify him with an incoming attack, this have two modes
+> 1- is Initial Warning , which is done as soon as the attack animation is started, this can be used for UI indicator for the player to react to 
+> or even enemies , it gives time to react. not like the other type.
+
+> 2- is Pre-Damage Impact, and this is called just right before we give damage to the target after the tracing shapes hit it , so he can preform a parry
+> or a roll or what ever , my goal with separating like this so that `initial Warning` can be used for slow attacks or UI indicators and the `pre-Damage` for critical counters and so on, currently we don't have a built-in counter attack but you can trigger ones your self on the proper delegate `OnPreformedParry` which is also where you would play the parry animation depending on the attack info that is passed to you.
 
 ---
 
@@ -20,6 +31,11 @@ _Defines duration of hit reactions to prevent spam._
 | Property / Member | Description |
 |-----------------|-------------|
 | *(none)* | This notify is purely for timing; no properties. |
+
+---
+
+## DefenseDuration
+_this defines the immunity duration from a parry or a roll or a dodge , use this in those type of animations_
 
 ---
 
