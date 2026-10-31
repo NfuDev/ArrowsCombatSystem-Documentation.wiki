@@ -86,6 +86,8 @@ All functions listed here are exposed to Blueprint for you to use.
 | **GetTargetRelativeWhereAbout(..)** → `Direction` |  returns where a Actor2 is relative to Actor1,  if Actor2 is infront of Actor1 you get the result "forward" no matter where the Actor2 is facing., the only matter is where Actor1 is facing.|
 | **DoActionProbability(..)** | called to do actions by chance like dodge by chance when getting attack intentions from the attacker , saying 5 out of 10 attacks we dodge and so on|
 | **CancelActiveAttack()** | called to cancel an active attack montage instead of using [MontageStop] from the animation blueprints ,this is to make sure we set the combat flags properly and not get stuck on any state. `NOTE : this function doesn't support multiplayer , you will need to RPC this manually so you cancel in all connected clients too.` |
+| **OnDamagePeriodStarted_Cosmatic()** | called for cosmatic events like starting or ending the swing VFXs or play sounds and so on , this is called for all instances clients or servers so you need to check has authority to prevent playing VFX on a dedicated server.|
+| **OnDamagePeriodEnded_Cosmatic()** | same as started |
 ---
 
 > **RegisterModifierCondition**
@@ -226,6 +228,10 @@ Visualization properties to help debug targeting and traces. These options have 
 | OnGotParried | Called when the owner’s attack is blocked in a critical timing, allowing the target to perform a counter-attack. |
 | OnPreformedParry | Called when the owner successfully parries an attack. Passes the parried attack name for animation selection. |
 | OnAttackIntention| Invoked at the start of every new attack. Provides complete metadata about the incoming attack, including: the attack's damage radius, its temporary damage tag, and whether the attack is classified as a wide or long strike. `Important: the damage tag provided here is used *exclusively* for parry/dodge logic. It is NOT tied to the reaction system Reaction-by-tag behavior must be defined inside the Fighting Style, this delegate does not participate in that workflow.` `This delegate is typically called on the intended target.` It notifies the target that the owner of this component is about to execute an attack with the specified tag, radius, height (high/low), and shape (wide/long). Targets can use this information to evaluate parry, dodge, or avoidance decisions. Enemy AI is expected to handle this callback as well. |
+| OnRegisteredDamageSourceHit | called when the registered damage source component or shapes defined in the damage notify hits something , it returns the list of hits ,this is given to all (server and clients) the intended use was to use it for camera hit shakes and effects on client sides.|
+| OnDamageThresholdReached | called if the damage threshold is reached , this is the one you have set in the reactions policy.|
+| OnHealthUpdated | called when ever the health is updated, so you can update UI each time and not do a tick checks. |
+| OnPoiseUpdated | called when ever the health is updated, so you can update UI each time and not do a tick checks. |
 
 > **Intentions Notes:**
 > the on attack intention is called on the target, the target receive this delegate and can check the flags and the tags to decide proper action
