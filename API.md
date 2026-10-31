@@ -184,6 +184,12 @@ Adjust the timing windows for combos, parries, and hit counters.
 | **ParryWindow** | The time before an attack lands where pressing the block button will result in a parry instead of a normal block. |
 | **HitCounterResetDelay** | The time of inactivity before the combo hit counter resets to zero. |
 | **MaxAttackChainLength**| The maximum number of attacks that can be chained together in a single combo. |
+| **ProbabilityPearls**| doing actions probability pearls, defines how an action is done , used with the "DoActionProbability" you will give a tag like "Combat.ActionsProbabilities.Dodge" tag then you say 5 out of 10 or what ever value you want this is much better than row percentage in the old versions , since that with pure luck you can get many actions in a row but this one is guaranteed to give the action X out of Y times ,and the execution is random so it won't do the same everytime but for sure every Y attacks we will dodge X times.|
+
+<img width="785" height="191" alt="image" src="https://github.com/user-attachments/assets/2274b146-1c14-4996-ac44-2ba36584f3a7" />
+
+<img width="1548" height="652" alt="image" src="https://github.com/user-attachments/assets/82cdd827-3081-40ae-85f2-53e869f876e5" />
+
 
 ---
 
