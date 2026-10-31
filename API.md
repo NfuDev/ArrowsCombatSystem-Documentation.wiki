@@ -88,6 +88,8 @@ All functions listed here are exposed to Blueprint for you to use.
 | **CancelActiveAttack()** | called to cancel an active attack montage instead of using [MontageStop] from the animation blueprints ,this is to make sure we set the combat flags properly and not get stuck on any state. `NOTE : this function doesn't support multiplayer , you will need to RPC this manually so you cancel in all connected clients too.` |
 | **OnDamagePeriodStarted_Cosmatic()** | called for cosmatic events like starting or ending the swing VFXs or play sounds and so on , this is called for all instances clients or servers so you need to check has authority to prevent playing VFX on a dedicated server.|
 | **OnDamagePeriodEnded_Cosmatic()** | same as started |
+| **CalculateWarpingPoint(..)** | the point and the rotation the attacker warps to for this target. the default is the target root location, with the attacker facing it. override it for your own logic (an offset, a stop distance, a socket...). it runs on the attacking client AND on the server, which uses it to validate what the client sent, so only use information the server also has (the target, your own settings).|
+
 ---
 
 > **RegisterModifierCondition**
@@ -212,8 +214,8 @@ Visualization properties to help debug targeting and traces. These options have 
 
 | Delegate / Event | Description |
 |-----------------|-------------|
-| PreMotionWarping | Called to prepare motion warping target. Triggered if `use custom motion warping` is enabled. Passes the target actor. |
-| PostMotionWarping | Called to clear motion warping targets. Not needed if `bUseCustomMotionWarpingLogics` is false. |
+| PreMotionWarping [DEPRECATED : implement CalculateWarpingPoint to pass the warping point to the system, we do this for network prediction you don't need to now choose between custom warping method or built in we always go built in but you can calculate your own points, `most important do not change the warping point name in the warping notify`]| Called to prepare motion warping target. Triggered if `use custom motion warping` is enabled. Passes the target actor. |
+| PostMotionWarping [DEPRECATED ] | Called to clear motion warping targets. Not needed if `bUseCustomMotionWarpingLogics` is false. |
 | OnDamagePeriodStared | Triggered at the start of a damage period. Use to implement custom trace logic, like melee weapon sweeps. |
 | OnDamagePeriodEnded | Triggered at the end of a damage period. Use to stop custom trace logic. |
 | OnTakeDamage | Called when the owner took damage. Provides the attacker component, hit direction, attack tag, and hit info. |
